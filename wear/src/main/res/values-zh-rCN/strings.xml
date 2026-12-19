@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WearNFC</string>
+
+    <!-- 错误对话框 -->
+    <string name="error_no_root_title">需要 Root 权限</string>
+    <string name="error_no_root_body">WearNFC 需要 Root 权限才能模拟 NFC 卡片。请通过 Root 管理器向 WearNFC 授予 Root 权限后重试。</string>
+    <string name="error_no_supported_module_title">没有安装支持的模块</string>
+    <string name="error_no_supported_module_body">未检测到当前选择的 NFC 模块。请先安装并启用对应的模块后重试。</string>
+    <string name="error_dismiss">知道了</string>
+    <string name="error_root_timeout_title">Root 命令超时</string>
+    <string name="error_root_timeout_body">Root 命令超过 10 秒未完成，本次切卡或检查失败。请检查 Root 授权和 NFC 模块后重试。</string>
+    <string name="error_card_switch_title">切卡失败</string>
+    <string name="error_card_switch_body">未能完成卡片切换。请检查 Root 授权和 NFC 模块后重试。</string>
+    <string name="error_config_recovery_title">NFC 恢复失败</string>
+    <string name="error_config_recovery_body">未能完整还原切换前的配置，或未能重新启用 NFC。请检查 Root 授权和 NFC 模块，再次选择卡片以重试恢复。</string>
+
+    <!-- 还原页 -->
+    <string name="restore_page_label">原始 NFC</string>
+    <string name="restore_card_title">未启用模拟</string>
+    <string name="restore_card_detail">当前使用原始配置</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">设置</string>
+    <string name="settings_module">模拟设置</string>
+    <string name="settings_refresh_nfc">NFC 刷新等待时间</string>
+    <string name="settings_fix_nfc">修复 NFC</string>
+    <string name="settings_about">关于</string>
+
+    <!-- KernelSU NFC profile repair -->
+    <string name="fix_nfc_title">修复 NFC</string>
+    <string name="fix_nfc_description">检查 com.android.nfc 的 KernelSU 应用配置，并允许模块修改作用于该应用。</string>
+    <string name="fix_nfc_action">检查并修复</string>
+    <string name="fix_nfc_working">检查中…</string>
+    <string name="fix_nfc_status_ready">尚未检查配置。</string>
+    <string name="fix_nfc_status_ok">NFC 应用配置已设为自定义，模块修改已启用。</string>
+    <string name="fix_nfc_status_fixed">NFC 应用配置已修复并验证。</string>
+    <string name="fix_nfc_status_failed">无法检查或修复 NFC 配置：%1$s</string>
+    <string name="fix_nfc_package_missing">未找到安卓 NFC 组件。</string>
+
+    <!-- NFC 刷新设置 -->
+    <string name="refresh_nfc_title">NFC 刷新等待时间</string>
+    <string name="refresh_nfc_description">关闭 NFC 到重新开启之间的等待时间。</string>
+    <string name="refresh_nfc_wait_value">等待时间：%1$d 毫秒</string>
+    <string name="refresh_nfc_range">范围：1–500 毫秒</string>
+    <string name="refresh_nfc_save">保存</string>
+
+    <!-- NFC 模块页 -->
+    <string name="nfc_module_title">模拟设置</string>
+    <string name="module_galaxy_watch_nfc_provide">Galaxy Watch NFC</string>
+
+    <!-- 关于页 -->
+    <string name="about_title">关于</string>
+    <string name="about_version">版本</string>
+    <string name="about_app_name">WearNFC</string>
+    <string name="about_author">基于原作者 gohj99 的版本，由 TENG 修改</string>
+    <string name="about_desc">Wear OS NFC 卡片模拟</string>
+
+    <!-- Tile -->
+    <string name="tile_label">NFC 切换</string>
+    <string name="tile_no_cards">暂无卡片</string>
+    <string name="tile_next">下一张</string>
+
+    <!-- 添加卡片流程 -->
+    <string name="add_card_title">添加卡片</string>
+    <string name="add_card_method_watch">从手表添加</string>
+    <string name="add_card_method_phone">从手机添加</string>
+    <string name="add_card_phone_open_failed">无法打开手机上的 WearNFC，请检查连接并确认手机已安装应用。</string>
+    <string name="add_card_scan_title">靠近卡片</string>
+    <string name="add_card_scan_hint">请将卡片贴近手表背面</string>
+    <string name="add_card_reading_title">读取中…</string>
+    <string name="add_card_reading_hint">请稍候</string>
+    <string name="add_card_done_title">为卡片命名</string>
+    <string name="add_card_done_button">完成</string>
+    <string name="card_default_name">卡片</string>
+    <string name="settings_add_card">添加卡片</string>
+
+    <!-- 卡片切换状态 -->
+    <string name="card_switch_applying">应用中…</string>
+    <string name="card_switch_error">应用失败</string>
+
+    <!-- 卡片详情 -->
+    <string name="card_detail_title">卡片详情</string>
+    <string name="card_detail_uid">UID</string>
+    <string name="card_detail_added_at">添加时间</string>
+    <string name="card_detail_name">名称</string>
+    <string name="card_detail_detail">备注</string>
+    <string name="card_detail_color">颜色</string>
+    <string name="card_detail_save">保存</string>
+    <string name="card_detail_done">完成</string>
+    <string name="card_detail_delete">删除卡片</string>
+    <string name="card_detail_delete_title">删除卡片？</string>
+    <string name="card_detail_delete_message">确定要删除“%1$s”吗？此操作无法撤销。</string>
+    <string name="card_detail_delete_confirm">是的</string>
+    <string name="card_detail_cancel">取消</string>
+    <string name="card_detail_delete_failed_title">无法删除卡片</string>
+    <string name="card_detail_delete_failed_message">删除失败。如果该卡片当前已启用，请确认 NFC 模块能够还原原始配置后重试。</string>
+    <string name="card_detail_unknown">未知</string>
+    <string name="add_card_retry">重新读取</string>
+</resources>

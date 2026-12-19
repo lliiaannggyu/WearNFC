@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <queries>
+        <package android:name="com.android.nfc" />
+    </queries>
+
+    <uses-feature android:name="android.hardware.type.watch" />
+
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <!-- 声明 HCE 特性（即使走 kernel module 而非 Android HCE，也让系统知道我们会用 NFC 模拟） -->
+    <uses-feature android:name="android.hardware.nfc.hce" android:required="false" />
+
+    <application
+            android:name=".WearNFC"
+            android:allowBackup="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name"
+            android:supportsRtl="true"
+            android:theme="@android:style/Theme.DeviceDefault">
+        <service
+                android:name=".sync.LanSyncService"
+                android:exported="false"
+                android:foregroundServiceType="dataSync" />
+        <service android:name=".sync.PhoneMessageService" android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/wearnfc/v1/request" />
+            </intent-filter>
+        </service>
+        <service
+                android:name=".tile.MainTileService"
+                android:exported="true"
+                android:label="@string/tile_label"
+                android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+            <intent-filter>
+                <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
+            </intent-filter>
+
+            <meta-data
+                    android:name="androidx.wear.tiles.PREVIEW"
+                    android:resource="@drawable/tile_preview" />
+        </service>
+
+        <!-- 前台首选 HCE 服务：向系统注册，使 CardEmulation.setPreferredService() 可用 -->
+        <service
+                android:name=".nfc.WearNfcHostApduService"
+                android:exported="true"
+                android:permission="android.permission.BIND_NFC_SERVICE">
+            <intent-filter>
+                <action android:name="android.nfc.cardemulation.action.HOST_APDU_SERVICE" />
+            </intent-filter>
+            <meta-data
+                    android:name="android.nfc.cardemulation.host_apdu_service"
+                    android:resource="@xml/apduservice" />
+        </service>
+
+        <uses-library
+                android:name="com.google.android.wearable"
+                android:required="true" />
+        <uses-library
+                android:name="wear-sdk"
+                android:required="false" />
+        <!--
+               Set to true if your app is Standalone, that is, it does not require the handheld
+               app to run.
+        -->
+        <meta-data
+                android:name="com.google.android.wearable.standalone"
+                android:value="true" />
+
+        <activity
+                android:name=".ui.MainActivity"
+                android:exported="true"
+                android:launchMode="singleTask"
+                android:taskAffinity=""
+                android:theme="@style/MainActivityTheme.Starting">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- NFC tag 派发：三级优先级，确保任意 NFC 标签靠近时都能唤起 app。
+                 前台 enableReaderMode 优先级更高，这里只兜底后台/非 Reader 场景。 -->
+            <intent-filter>
+                <action android:name="android.nfc.action.TECH_DISCOVERED" />
+            </intent-filter>
+            <meta-data
+                    android:name="android.nfc.action.TECH_DISCOVERED"
+                    android:resource="@xml/nfc_tech_filter" />
+            <intent-filter>
+                <action android:name="android.nfc.action.TAG_DISCOVERED" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

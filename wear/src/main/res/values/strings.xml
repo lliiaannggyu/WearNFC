@@ -1,0 +1,98 @@
+<resources>
+    <string name="app_name">WearNFC</string>
+
+    <!-- Error dialog -->
+    <string name="error_no_root_title">Root required</string>
+    <string name="error_no_root_body">WearNFC needs root access to emulate NFC cards. Please grant WearNFC root access in your root manager and try again.</string>
+    <string name="error_no_supported_module_title">No supported module installed</string>
+    <string name="error_no_supported_module_body">The selected NFC module was not detected. Please install and enable the corresponding module, then try again.</string>
+    <string name="error_dismiss">Got it</string>
+    <string name="error_root_timeout_title">Root command timed out</string>
+    <string name="error_root_timeout_body">A Root command did not finish within 10 seconds. The card switch or check failed. Please check Root access and the NFC module, then try again.</string>
+    <string name="error_card_switch_title">Card switch failed</string>
+    <string name="error_card_switch_body">The card switch could not be completed. Please check Root access and the NFC module, then try again.</string>
+    <string name="error_config_recovery_title">NFC recovery failed</string>
+    <string name="error_config_recovery_body">The previous NFC configuration could not be fully restored, or NFC could not be enabled. Please check Root access and the NFC module, then select a card again to retry recovery.</string>
+
+    <!-- Restore page -->
+    <string name="restore_page_label">Original NFC</string>
+    <string name="restore_card_title">Emulation off</string>
+    <string name="restore_card_detail">Original config active</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_module">Emulation settings</string>
+    <string name="settings_refresh_nfc">NFC refresh wait</string>
+    <string name="settings_fix_nfc">Fix NFC</string>
+    <string name="settings_about">About</string>
+
+    <!-- KernelSU NFC profile repair -->
+    <string name="fix_nfc_title">Fix NFC</string>
+    <string name="fix_nfc_description">Check the KernelSU app profile for com.android.nfc and allow module changes to apply.</string>
+    <string name="fix_nfc_action">Check and fix</string>
+    <string name="fix_nfc_working">Checking…</string>
+    <string name="fix_nfc_status_ready">Profile has not been checked.</string>
+    <string name="fix_nfc_status_ok">NFC profile is custom and module changes are enabled.</string>
+    <string name="fix_nfc_status_fixed">NFC profile was repaired and verified.</string>
+    <string name="fix_nfc_status_failed">Could not check or repair the NFC profile: %1$s</string>
+    <string name="fix_nfc_package_missing">The Android NFC component was not found.</string>
+
+    <!-- NFC refresh settings -->
+    <string name="refresh_nfc_title">NFC refresh wait</string>
+    <string name="refresh_nfc_description">Time between disabling and enabling NFC.</string>
+    <string name="refresh_nfc_wait_value">Wait time: %1$d ms</string>
+    <string name="refresh_nfc_range">Range: 1–500 ms</string>
+    <string name="refresh_nfc_save">Save</string>
+
+    <!-- NFC module page -->
+    <string name="nfc_module_title">Emulation settings</string>
+    <string name="module_galaxy_watch_nfc_provide">Galaxy Watch NFC</string>
+
+    <!-- About page -->
+    <string name="about_title">About</string>
+    <string name="about_version">Version</string>
+    <string name="about_app_name">WearNFC</string>
+    <string name="about_author">Based on the original version by gohj99, modified by TENG</string>
+    <string name="about_desc">NFC card emulation for Wear OS</string>
+
+    <!-- Tile -->
+    <string name="tile_label">NFC Switch</string>
+    <string name="tile_no_cards">No cards</string>
+    <string name="tile_next">Next</string>
+
+    <!-- Add card flow -->
+    <string name="add_card_title">Add Card</string>
+    <string name="add_card_method_watch">Add from Watch</string>
+    <string name="add_card_method_phone">Add from Phone</string>
+    <string name="add_card_phone_open_failed">Could not open WearNFC on your phone. Check the connection and that the phone app is installed.</string>
+    <string name="add_card_scan_title">Hold Card Near Watch</string>
+    <string name="add_card_scan_hint">Hold your card against the back of the watch</string>
+    <string name="add_card_reading_title">Reading…</string>
+    <string name="add_card_reading_hint">Please wait</string>
+    <string name="add_card_done_title">Name Your Card</string>
+    <string name="add_card_done_button">Done</string>
+    <string name="card_default_name">Card</string>
+    <string name="settings_add_card">Add Card</string>
+
+    <!-- Card switch status -->
+    <string name="card_switch_applying">Applying…</string>
+    <string name="card_switch_error">Failed to apply</string>
+
+    <!-- Card details -->
+    <string name="card_detail_title">Card details</string>
+    <string name="card_detail_uid">UID</string>
+    <string name="card_detail_added_at">Added</string>
+    <string name="card_detail_name">Name</string>
+    <string name="card_detail_detail">Note</string>
+    <string name="card_detail_color">Color</string>
+    <string name="card_detail_save">Save</string>
+    <string name="card_detail_done">Done</string>
+    <string name="card_detail_delete">Delete card</string>
+    <string name="card_detail_delete_title">Delete card?</string>
+    <string name="card_detail_delete_message">Delete \u201c%1$s\u201d? This action cannot be undone.</string>
+    <string name="card_detail_delete_confirm">Yes</string>
+    <string name="card_detail_cancel">No</string>
+    <string name="card_detail_delete_failed_title">Could not delete card</string>
+    <string name="card_detail_delete_failed_message">The card could not be deleted. If it is active, make sure the NFC module can restore the original configuration and try again.</string>
+    <string name="card_detail_unknown">Unknown</string>
+</resources>
