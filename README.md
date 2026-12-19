@@ -1,7 +1,8 @@
 # WearNFC (TENG modified edition)
 
-> Based on [WearNFC](https://github.com/gohj99/WearNFC) by [gohj99](https://github.com/gohj99), modified and maintained by **TENG**.
-> Like upstream, this modified edition is licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See [LICENSE](LICENSE).
+> **Original author: [gohj99](https://github.com/gohj99) — original project: [gohj99/WearNFC](https://github.com/gohj99/WearNFC)**
+> **Modified and maintained by: TENG**
+> Based on WearNFC by gohj99. Like upstream, this edition is licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See [LICENSE](LICENSE).
 
 WearNFC is an NFC card manager and emulator for Wear OS watches, consisting of a watch app and an Android phone app. Read a supported card with the phone, save it to the watch, and switch between cards from the phone, watch UI, or a Wear OS Tile.
 
