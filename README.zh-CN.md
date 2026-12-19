@@ -1,7 +1,8 @@
 # WearNFC（TENG 修改版）
 
-> 基于原作者 [gohj99](https://github.com/gohj99) 的 [WearNFC](https://github.com/gohj99/WearNFC) 修改，由 **TENG** 维护。
-> 本修改版与原版一样以 **GNU General Public License v3.0（GPL-3.0）** 开源，详见 [LICENSE](LICENSE)。
+> **原作者（Original author）：[gohj99](https://github.com/gohj99) — 原项目 [gohj99/WearNFC](https://github.com/gohj99/WearNFC)**
+> **本修改版维护：TENG**
+> 本修改版基于原作者 gohj99 的 WearNFC，与原版一样以 **GNU General Public License v3.0（GPL-3.0）** 开源，详见 [LICENSE](LICENSE)。
 
 WearNFC 是一款适用于 Wear OS 手表的 NFC 卡片管理与模拟应用，包含手表端应用和 Android 手机端应用。用手机读取卡片后保存到手表，再从手机、手表或 Wear OS Tile 切换当前卡片。
 
